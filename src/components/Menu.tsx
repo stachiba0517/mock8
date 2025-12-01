@@ -1,7 +1,7 @@
 import React from 'react';
-import { MdList, MdTimeline, MdBarChart, MdAdd, MdRefresh, MdNoteAdd } from 'react-icons/md';
+import { MdList, MdDashboard, MdAdd, MdRefresh, MdNoteAdd } from 'react-icons/md';
 
-type ActiveTab = 'list' | 'gantt' | 'evm' | 'project-input';
+type ActiveTab = 'dashboard' | 'coupon-input' | 'coupon-list';
 
 interface MenuProps {
   activeTab: ActiveTab;
@@ -14,10 +14,9 @@ interface MenuProps {
 
 export default function Menu({ activeTab, setActiveTab, isOpen, onToggle, onNewProject, onResetToTemplate }: MenuProps) {
   const menuItems = [
-    { id: 'project-input', icon: MdNoteAdd, label: '案件入力' },
-    { id: 'list', icon: MdList, label: '案件一覧' },
-    { id: 'gantt', icon: MdTimeline, label: 'ガントチャート' },
-    { id: 'evm', icon: MdBarChart, label: 'EVM分析' }
+    { id: 'dashboard', icon: MdDashboard, label: 'ダッシュボード' },
+    { id: 'coupon-input', icon: MdNoteAdd, label: 'クーポン発行入力' },
+    { id: 'coupon-list', icon: MdList, label: 'クーポン一覧' }
   ];
 
   return (
@@ -32,7 +31,7 @@ export default function Menu({ activeTab, setActiveTab, isOpen, onToggle, onNewP
             {isOpen ? '◀' : '▶'}
           </button>
           {isOpen && (
-            <div className="menu-logo-text" onClick={() => setActiveTab('list')}>
+            <div className="menu-logo-text" onClick={() => setActiveTab('dashboard')}>
               <h3>メニュー</h3>
             </div>
           )}

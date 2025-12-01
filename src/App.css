@@ -447,7 +447,7 @@ body {
 
 /* Main content */
 .app-main {
-  padding: 2rem;
+  padding: 1rem;
   max-width: 100%;
   height: calc(100vh - 80px);
   display: flex;
@@ -680,11 +680,17 @@ body {
 .form-group input,
 .form-group textarea,
 .form-group select {
-  width: 100%;
+  width: 50%;
   padding: 0.5rem;
   border: 1px solid #d1d5db;
   border-radius: 0.375rem;
   font-size: 0.875rem;
+}
+
+.form-row .form-group input,
+.form-row .form-group textarea,
+.form-row .form-group select {
+  width: 50%;
 }
 
 .form-group input:focus,
@@ -699,7 +705,9 @@ body {
   display: flex;
   gap: 1rem;
   justify-content: flex-end;
-  margin-top: 2rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
 }
 
 .btn-cancel {
@@ -730,19 +738,17 @@ body {
 /* Project Input Page */
 .project-input-container {
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
+  padding: 0 1rem;
 }
 
 .project-input-header {
-  margin-bottom: 2rem;
-  text-align: center;
+  margin-bottom: 1rem;
 }
 
 .project-input-header h2 {
   color: #1f2937;
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem 0;
 }
 
 .project-input-header .subtitle {
@@ -759,23 +765,34 @@ body {
 
 .project-input-form {
   padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.form-sections-wrapper {
+  display: flex;
+  flex-direction: column;
 }
 
 .form-section {
-  margin-bottom: 2.5rem;
-  padding-bottom: 2rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid #e5e7eb;
 }
 
 .form-section:last-of-type {
   border-bottom: none;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0;
 }
 
 .section-title {
   color: #1f2937;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -787,6 +804,26 @@ body {
   height: 1.5rem;
   background: #2563eb;
   border-radius: 2px;
+}
+
+.form-subsections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.form-subsection {
+  display: flex;
+  flex-direction: column;
+}
+
+.subsection-title {
+  color: #374151;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
 }
 
 .form-group label.required::after {
@@ -861,7 +898,9 @@ body {
   background: #f9fafb;
   border-radius: 0.5rem;
   padding: 1.5rem;
-  margin-bottom: 2rem;
+  position: sticky;
+  top: 1rem;
+  align-self: start;
 }
 
 .form-preview .section-title {
@@ -1900,6 +1939,19 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .project-input-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-subsections {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-preview {
+    position: static;
+  }
+
   .gantt-labels {
     width: 300px;
   }
@@ -2022,5 +2074,498 @@ body {
   .project-dates {
     flex-direction: column;
     gap: 0.5rem;
+  }
+}
+
+/* Dashboard Styles */
+.dashboard-container {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.dashboard-header {
+  margin-bottom: 1rem;
+}
+
+.dashboard-header h2 {
+  color: #1f2937;
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.dashboard-header .subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.stat-card-primary {
+  border-left: 4px solid #2563eb;
+}
+
+.stat-card-success {
+  border-left: 4px solid #10b981;
+}
+
+.stat-card-danger {
+  border-left: 4px solid #ef4444;
+}
+
+.stat-card-info {
+  border-left: 4px solid #06b6d4;
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.stat-card-primary .stat-icon {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.stat-card-success .stat-icon {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+}
+
+.stat-card-danger .stat-icon {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+}
+
+.stat-card-info .stat-icon {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-label {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  color: #1f2937;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dashboard-section {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.section-header h3 {
+  color: #1f2937;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.coupon-list-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.coupon-list-table thead {
+  background: #f9fafb;
+}
+
+.coupon-list-table th {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+  font-size: 0.875rem;
+}
+
+.coupon-list-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.coupon-list-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.coupon-name {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.coupon-code {
+  font-family: 'Courier New', monospace;
+  color: #2563eb;
+  font-weight: 600;
+  background: #eff6ff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.date-cell {
+  color: #6b7280;
+  font-size: 0.8125rem;
+}
+
+.usage-cell {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Project List - Enhanced for Coupon List */
+.project-list-container {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.project-list-header {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-list-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-list-title h2 {
+  color: #1f2937;
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.project-count {
+  color: #6b7280;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.btn-add-coupon {
+  padding: 0.625rem 1.25rem;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-add-coupon:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+}
+
+.btn-add-coupon:active {
+  transform: translateY(0);
+}
+
+.project-list-filters {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.search-icon {
+  color: #6b7280;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.filter-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-icon {
+  color: #6b7280;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  min-width: 150px;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.project-list-content {
+  width: 100%;
+}
+
+.project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.project-card-title-section {
+  flex: 1;
+}
+
+.project-card-title {
+  color: #1f2937;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.project-card-code {
+  font-family: 'Courier New', monospace;
+  color: #2563eb;
+  font-weight: 600;
+  background: #eff6ff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  display: inline-block;
+}
+
+.project-card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.icon-button:hover {
+  background: #f3f4f6;
+}
+
+.icon-button-danger {
+  color: #ef4444;
+}
+
+.icon-button-danger:hover {
+  background: #fee2e2;
+}
+
+.project-card-body {
+  margin-bottom: 1rem;
+}
+
+.project-card-description {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.project-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.info-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.info-value {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.project-card-footer {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1rem;
+}
+
+.project-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-card-date {
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.status-expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-draft {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #f3f4f6;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-list-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .btn-add-coupon {
+    width: 100%;
+  }
+
+  .project-list-filters {
+    padding: 1rem;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+
+  .filter-select {
+    min-width: 100%;
   }
 }

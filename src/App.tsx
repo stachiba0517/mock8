@@ -1,70 +1,48 @@
 import React, { useState, useEffect } from 'react';
-import { Project, Task } from './types/Project';
-import { ProjectForm } from './components/ProjectForm';
-import { ProjectInput } from './components/ProjectInput';
-import { ProjectList } from './components/ProjectList';
-import { ProjectDetail } from './components/ProjectDetail';
-import { GanttChart } from './components/GanttChart';
-import { EVMDashboard } from './components/EVMDashboard';
+import { Coupon } from './types/Coupon';
+import { Dashboard } from './components/Dashboard';
+import { CouponInput } from './components/CouponInput';
+import { CouponList } from './components/CouponList';
 import Menu from './components/Menu';
 import { loadTemplateData } from './data/templateData';
 import './App.css';
 
 function App() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [selectedProject, setSelectedProject] = useState<Project | undefined>();
-  const [selectedTaskId, setSelectedTaskId] = useState<string | undefined>();
-  const [showProjectForm, setShowProjectForm] = useState(false);
-  type ViewType = 'list' | 'gantt' | 'detail' | 'evm' | 'project-input';
-  const [currentView, setCurrentView] = useState<ViewType>('list');
+  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [editingCoupon, setEditingCoupon] = useState<Coupon | undefined>();
+  type ViewType = 'dashboard' | 'coupon-input' | 'coupon-list';
+  const [currentView, setCurrentView] = useState<ViewType>('dashboard');
   const [isMenuOpen, setIsMenuOpen] = useState(true);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
 
   // ローカルストレージからデータを読み込み、なければテンプレートデータを使用
   useEffect(() => {
-    const savedProjects = localStorage.getItem('progress-management-projects');
-    const savedTasks = localStorage.getItem('progress-management-tasks');
+    const savedCoupons = localStorage.getItem('coupon-management-coupons');
     
-    if (savedProjects && savedTasks) {
+    if (savedCoupons) {
       // 保存されたデータがある場合は復元
-      const parsedProjects = JSON.parse(savedProjects).map((p: any) => ({
-        ...p,
-        startDate: new Date(p.startDate),
-        endDate: new Date(p.endDate),
-        createdAt: new Date(p.createdAt),
-        updatedAt: new Date(p.updatedAt)
+      const parsedCoupons = JSON.parse(savedCoupons).map((c: any) => ({
+        ...c,
+        startDate: new Date(c.startDate),
+        endDate: new Date(c.endDate),
+        createdAt: new Date(c.createdAt),
+        updatedAt: new Date(c.updatedAt)
       }));
-      setProjects(parsedProjects);
-
-      const parsedTasks = JSON.parse(savedTasks).map((t: any) => ({
-        ...t,
-        startDate: new Date(t.startDate),
-        endDate: new Date(t.endDate),
-        createdAt: new Date(t.createdAt),
-        updatedAt: new Date(t.updatedAt)
-      }));
-      setTasks(parsedTasks);
+      setCoupons(parsedCoupons);
     } else {
       // 初回起動時はテンプレートデータを使用
       const templateData = loadTemplateData();
-      setProjects(templateData.projects);
-      setTasks(templateData.tasks);
+      setCoupons(templateData);
       
       // テンプレートデータをローカルストレージに保存
-      localStorage.setItem('progress-management-projects', JSON.stringify(templateData.projects));
-      localStorage.setItem('progress-management-tasks', JSON.stringify(templateData.tasks));
+      localStorage.setItem('coupon-management-coupons', JSON.stringify(templateData));
     }
   }, []);
 
   // データをローカルストレージに保存
   useEffect(() => {
-    localStorage.setItem('progress-management-projects', JSON.stringify(projects));
-  }, [projects]);
-
-  useEffect(() => {
-    localStorage.setItem('progress-management-tasks', JSON.stringify(tasks));
-  }, [tasks]);
+    localStorage.setItem('coupon-management-coupons', JSON.stringify(coupons));
+  }, [coupons]);
 
   // ユーザーメニューの外側をクリックしたときに閉じる
   useEffect(() => {
@@ -81,113 +59,80 @@ function App() {
     };
   }, [isUserModalOpen]);
 
-  const handleCreateProject = (projectData: Omit<Project, 'id' | 'createdAt' | 'updatedAt'>) => {
-    const newProject: Project = {
-      ...projectData,
-      id: Date.now().toString(),
-      createdAt: new Date(),
-      updatedAt: new Date()
-    };
+  const handleSaveCoupon = (couponData: Omit<Coupon, 'id' | 'createdAt' | 'updatedAt' | 'usedCount'>) => {
+    if (editingCoupon) {
+      // 編集モード: 既存のクーポンを更新
+      const updatedCoupon: Coupon = {
+        ...couponData,
+        id: editingCoupon.id,
+        usedCount: editingCoupon.usedCount,
+        createdAt: editingCoupon.createdAt,
+        updatedAt: new Date()
+      };
+      
+      setCoupons(prev => prev.map(c => c.id === editingCoupon.id ? updatedCoupon : c));
+      setEditingCoupon(undefined);
+    } else {
+      // 新規作成モード
+      const newCoupon: Coupon = {
+        ...couponData,
+        id: Date.now().toString(),
+        usedCount: 0,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      
+      setCoupons(prev => [...prev, newCoupon]);
+    }
     
-    setProjects(prev => [...prev, newProject]);
-    setShowProjectForm(false);
-    setCurrentView('list' as ViewType);
+    setCurrentView('coupon-list' as ViewType);
   };
 
-  const handleDeleteProject = (id: string) => {
-    if (window.confirm('この案件を削除しますか？')) {
-      setProjects(prev => prev.filter(p => p.id !== id));
-      setTasks(prev => prev.filter(t => t.projectId !== id));
-      if (selectedProject?.id === id) {
-        setSelectedProject(undefined);
+  const handleDeleteCoupon = (id: string) => {
+    if (window.confirm('このクーポンを削除しますか？')) {
+      setCoupons(prev => prev.filter(c => c.id !== id));
+      if (editingCoupon?.id === id) {
+        setEditingCoupon(undefined);
       }
     }
   };
 
-  const handleSelectProject = (project: Project) => {
-    setSelectedProject(project);
-    setCurrentView('detail' as ViewType);
-  };
-
-  const handleCreateTask = (taskData: Omit<Task, 'id' | 'createdAt' | 'updatedAt'>) => {
-    const newTask: Task = {
-      ...taskData,
-      id: Date.now().toString(),
-      createdAt: new Date(),
-      updatedAt: new Date()
-    };
-    
-    setTasks(prev => [...prev, newTask]);
-  };
-
-  const handleUpdateTask = (updatedTask: Task) => {
-    setTasks(prev => prev.map(task => 
-      task.id === updatedTask.id ? updatedTask : task
-    ));
-  };
-
-  const handleDeleteTask = (id: string) => {
-    if (window.confirm('このタスクを削除しますか？')) {
-      setTasks(prev => prev.filter(task => task.id !== id));
-    }
-  };
-
-  const handleUpdateProject = (updatedProject: Project) => {
-    setProjects(prev => prev.map(project => 
-      project.id === updatedProject.id ? updatedProject : project
-    ));
-    setSelectedProject(updatedProject);
-  };
-
-  const handleBackToList = () => {
-    setCurrentView('list' as ViewType);
-    setSelectedProject(undefined);
-    setSelectedTaskId(undefined);
-  };
-
-  const handleClearSelectedTask = () => {
-    setSelectedTaskId(undefined);
-  };
-
-  const handleTaskClick = (task: Task) => {
-    // タスクが属するプロジェクトを見つけて選択
-    const project = projects.find(p => p.id === task.projectId);
-    if (project) {
-      setSelectedProject(project);
-      setSelectedTaskId(task.id);
-      setCurrentView('detail' as ViewType);
-      // タスク編集のため、プロジェクト詳細画面に遷移
-    }
+  const handleSelectCoupon = (coupon: Coupon) => {
+    setEditingCoupon(coupon);
+    setCurrentView('coupon-input' as ViewType);
   };
 
   const handleResetToTemplate = () => {
     if (window.confirm('すべてのデータを削除してテンプレートデータに戻しますか？この操作は取り消せません。')) {
       const templateData = loadTemplateData();
-      setProjects(templateData.projects);
-      setTasks(templateData.tasks);
-      setSelectedProject(undefined);
-      setCurrentView('list' as ViewType);
+      setCoupons(templateData);
+      setEditingCoupon(undefined);
+      setCurrentView('dashboard' as ViewType);
       
       // ローカルストレージもリセット
-      localStorage.setItem('progress-management-projects', JSON.stringify(templateData.projects));
-      localStorage.setItem('progress-management-tasks', JSON.stringify(templateData.tasks));
+      localStorage.setItem('coupon-management-coupons', JSON.stringify(templateData));
     }
+  };
+
+  const handleNewCoupon = () => {
+    setEditingCoupon(undefined);
+    setCurrentView('coupon-input' as ViewType);
   };
 
   return (
     <div className="App">
       <Menu
-        activeTab={currentView === 'detail' ? 'list' : currentView as 'list' | 'gantt' | 'evm' | 'project-input'}
+        activeTab={currentView as 'dashboard' | 'coupon-input' | 'coupon-list'}
         setActiveTab={(view) => setCurrentView(view as ViewType)}
         isOpen={isMenuOpen}
         onToggle={() => setIsMenuOpen(!isMenuOpen)}
-        onNewProject={() => setCurrentView('project-input' as ViewType)}
+        onNewProject={handleNewCoupon}
         onResetToTemplate={handleResetToTemplate}
       />
 
       <div className={`app-content ${isMenuOpen ? 'menu-open' : 'menu-closed'}`}>
         <header className="app-header">
-          <h1>進捗管理システム</h1>
+          <h1>クーポン管理システム</h1>
           <div className="header-stats">
             <div className="header-user">
               <div className="user-menu-container">
@@ -216,51 +161,26 @@ function App() {
         </header>
 
         <main className="app-main">
-          {currentView === ('list' as ViewType) ? (
-            <ProjectList
-              projects={projects}
-              onSelectProject={handleSelectProject}
-              onDeleteProject={handleDeleteProject}
+          {currentView === ('dashboard' as ViewType) ? (
+            <Dashboard coupons={coupons} />
+          ) : currentView === ('coupon-input' as ViewType) ? (
+            <CouponInput
+              onSubmit={handleSaveCoupon}
+              onCancel={() => {
+                setEditingCoupon(undefined);
+                setCurrentView('coupon-list' as ViewType);
+              }}
+              editingCoupon={editingCoupon}
             />
-          ) : currentView === ('project-input' as ViewType) ? (
-            <ProjectInput
-              onSubmit={handleCreateProject}
-              onCancel={() => setCurrentView('list' as ViewType)}
-            />
-          ) : currentView === ('gantt' as ViewType) ? (
-            <GanttChart
-              projects={projects}
-              tasks={tasks}
-              selectedProject={selectedProject}
-              onTaskClick={handleTaskClick}
-            />
-          ) : currentView === ('evm' as ViewType) ? (
-            <EVMDashboard
-              projects={projects}
-              tasks={tasks}
-              onBack={handleBackToList}
-            />
-          ) : currentView === ('detail' as ViewType) && selectedProject ? (
-            <ProjectDetail
-              project={selectedProject}
-              tasks={tasks}
-              onBack={handleBackToList}
-              onCreateTask={handleCreateTask}
-              onUpdateTask={handleUpdateTask}
-              onDeleteTask={handleDeleteTask}
-              onUpdateProject={handleUpdateProject}
-              selectedTaskId={selectedTaskId}
-              onClearSelectedTask={handleClearSelectedTask}
+          ) : currentView === ('coupon-list' as ViewType) ? (
+            <CouponList
+              coupons={coupons}
+              onSelectCoupon={handleSelectCoupon}
+              onDeleteCoupon={handleDeleteCoupon}
+              onAddCoupon={handleNewCoupon}
             />
           ) : null}
         </main>
-
-        {showProjectForm && (
-          <ProjectForm
-            onSubmit={handleCreateProject}
-            onCancel={() => setShowProjectForm(false)}
-          />
-        )}
       </div>
     </div>
   );
