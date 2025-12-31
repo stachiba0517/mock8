@@ -167,9 +167,6 @@ export const CouponInput: React.FC<CouponInputProps> = ({ onSubmit, onCancel, ed
 
   return (
     <div className="project-input-container">
-      <div className="project-input-header">
-        <h2>{editingCoupon ? 'クーポン編集' : 'クーポン発行入力'}</h2>
-      </div>
 
       <div className="project-input-content">
         <form onSubmit={handleSubmit} className="project-input-form">

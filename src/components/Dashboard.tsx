@@ -61,10 +61,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ coupons }) => {
 
   return (
     <div className="dashboard-container">
-      <div className="dashboard-header">
-        <h2>ダッシュボード</h2>
-      </div>
-
       {/* 統計カード */}
       <div className="stats-grid">
         <div className="stat-card stat-card-primary">

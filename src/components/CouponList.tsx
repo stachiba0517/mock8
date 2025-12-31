@@ -16,9 +16,28 @@ export const CouponList: React.FC<CouponListProps> = ({
   onDeleteCoupon,
   onAddCoupon
 }) => {
+  // 入力中の値（ペンディング状態）
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'date' | 'usage'>('date');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+
+  // 実際に適用される検索条件
+  const [appliedSearchTerm, setAppliedSearchTerm] = useState('');
+  const [appliedStatusFilter, setAppliedStatusFilter] = useState<string>('all');
+  const [appliedSortBy, setAppliedSortBy] = useState<'name' | 'date' | 'usage'>('date');
+  const [appliedDateFrom, setAppliedDateFrom] = useState('');
+  const [appliedDateTo, setAppliedDateTo] = useState('');
+
+  // 検索実行
+  const handleSearch = () => {
+    setAppliedSearchTerm(searchTerm);
+    setAppliedStatusFilter(statusFilter);
+    setAppliedSortBy(sortBy);
+    setAppliedDateFrom(dateFrom);
+    setAppliedDateTo(dateTo);
+  };
 
   const getStatusLabel = (status: string) => {
     switch(status) {
@@ -56,20 +75,31 @@ export const CouponList: React.FC<CouponListProps> = ({
     }
   };
 
-  // フィルタリングとソート
+  // フィルタリングとソート（適用済みの条件を使用）
   const filteredCoupons = coupons
     .filter(coupon => {
       const matchesSearch = 
-        coupon.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        coupon.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        coupon.description.toLowerCase().includes(searchTerm.toLowerCase());
+        coupon.name.toLowerCase().includes(appliedSearchTerm.toLowerCase()) ||
+        coupon.code.toLowerCase().includes(appliedSearchTerm.toLowerCase()) ||
+        coupon.description.toLowerCase().includes(appliedSearchTerm.toLowerCase());
       
-      const matchesStatus = statusFilter === 'all' || coupon.status === statusFilter;
+      const matchesStatus = appliedStatusFilter === 'all' || coupon.status === appliedStatusFilter;
       
-      return matchesSearch && matchesStatus;
+      // 有効期間フィルター（クーポンの期間が指定範囲内に完全に収まる場合のみ表示）
+      let matchesDateRange = true;
+      if (appliedDateFrom) {
+        const fromDate = new Date(appliedDateFrom);
+        matchesDateRange = matchesDateRange && coupon.startDate >= fromDate;
+      }
+      if (appliedDateTo) {
+        const toDate = new Date(appliedDateTo);
+        matchesDateRange = matchesDateRange && coupon.endDate <= toDate;
+      }
+      
+      return matchesSearch && matchesStatus && matchesDateRange;
     })
     .sort((a, b) => {
-      switch(sortBy) {
+      switch(appliedSortBy) {
         case 'name':
           return a.name.localeCompare(b.name);
         case 'date':
@@ -83,17 +113,6 @@ export const CouponList: React.FC<CouponListProps> = ({
 
   return (
     <div className="project-list-container">
-      <div className="project-list-header">
-        <div className="project-list-title">
-          <h2>クーポン一覧</h2>
-          <span className="project-count">{filteredCoupons.length}件のクーポン</span>
-        </div>
-        {onAddCoupon && (
-          <button className="btn-add-coupon" onClick={onAddCoupon}>
-            ＋ 新規追加
-          </button>
-        )}
-      </div>
 
       {/* 検索・フィルター */}
       <div className="project-list-filters">
@@ -135,6 +154,31 @@ export const CouponList: React.FC<CouponListProps> = ({
               <option value="usage">使用回数順</option>
             </select>
           </div>
+
+          <div className="filter-item date-range-filter">
+            <span className="filter-label">有効期間:</span>
+            <input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+              className="filter-date-input"
+            />
+            <span className="date-separator">〜</span>
+            <input
+              type="date"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+              className="filter-date-input"
+            />
+          </div>
+
+          <button
+            onClick={handleSearch}
+            className="search-button"
+          >
+            <span className="search-button-icon">{React.createElement(MdSearch as any)}</span>
+            検索
+          </button>
         </div>
       </div>
 
