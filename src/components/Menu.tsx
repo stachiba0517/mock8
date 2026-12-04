@@ -1,5 +1,5 @@
 import React from 'react';
-import { MdList, MdDashboard, MdAdd, MdRefresh, MdNoteAdd } from 'react-icons/md';
+import { MdList, MdDashboard, MdRefresh, MdNoteAdd } from 'react-icons/md';
 
 type ActiveTab = 'dashboard' | 'coupon-input' | 'coupon-list';
 

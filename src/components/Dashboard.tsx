@@ -116,7 +116,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ coupons }) => {
                 <p>クーポンがありません</p>
               </div>
             ) : (
-              <table>
+              <table className="cards">
                 <thead>
                   <tr>
                     <th>クーポン名</th>
@@ -130,18 +130,18 @@ export const Dashboard: React.FC<DashboardProps> = ({ coupons }) => {
                 <tbody>
                   {recentCoupons.map(coupon => (
                     <tr key={coupon.id}>
-                      <td className="coupon-name">{coupon.name}</td>
-                      <td className="coupon-code">{coupon.code}</td>
-                      <td>{formatDiscount(coupon)}</td>
-                      <td className="date-cell">
+                      <td data-label="クーポン名" className="coupon-name title">{coupon.name}</td>
+                      <td data-label="コード" className="coupon-code">{coupon.code}</td>
+                      <td data-label="割引内容">{formatDiscount(coupon)}</td>
+                      <td data-label="有効期限" className="date-cell">
                         {formatDate(coupon.startDate)} 〜 {formatDate(coupon.endDate)}
                       </td>
-                      <td>
+                      <td data-label="ステータス" className="badge">
                         <span className={`status-badge ${getStatusClass(coupon.status)}`}>
                           {getStatusLabel(coupon.status)}
                         </span>
                       </td>
-                      <td className="usage-cell">
+                      <td data-label="使用回数" className="usage-cell">
                         {coupon.usedCount}
                         {coupon.usageLimit && ` / ${coupon.usageLimit}`}
                       </td>
@@ -164,7 +164,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ coupons }) => {
                 <p>クーポンがありません</p>
               </div>
             ) : (
-              <table>
+              <table className="cards">
                 <thead>
                   <tr>
                     <th>クーポン名</th>
@@ -177,14 +177,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ coupons }) => {
                 <tbody>
                   {popularCoupons.map(coupon => (
                     <tr key={coupon.id}>
-                      <td className="coupon-name">{coupon.name}</td>
-                      <td className="coupon-code">{coupon.code}</td>
-                      <td>{formatDiscount(coupon)}</td>
-                      <td className="usage-cell">
+                      <td data-label="クーポン名" className="coupon-name title">{coupon.name}</td>
+                      <td data-label="コード" className="coupon-code">{coupon.code}</td>
+                      <td data-label="割引内容">{formatDiscount(coupon)}</td>
+                      <td data-label="使用回数" className="usage-cell">
                         <strong>{coupon.usedCount}</strong>
                         {coupon.usageLimit && ` / ${coupon.usageLimit}`}
                       </td>
-                      <td>
+                      <td data-label="ステータス" className="badge">
                         <span className={`status-badge ${getStatusClass(coupon.status)}`}>
                           {getStatusLabel(coupon.status)}
                         </span>

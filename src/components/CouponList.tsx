@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Coupon } from '../types/Coupon';
-import { MdDelete, MdEdit, MdSearch, MdFilterList } from 'react-icons/md';
-import { CouponInput } from './CouponInput';
+import { MdDelete, MdSearch, MdFilterList } from 'react-icons/md';
 
 interface CouponListProps {
   coupons: Coupon[];

@@ -2618,3 +2618,274 @@ body {
     min-width: 100%;
   }
 }
+/* 下のタブ（スマホだけ出す） */
+.tabbar,
+.user-menu-item.phone-only {
+  display: none;
+}
+
+/* スマホ */
+@media (max-width: 640px) {
+  .App {
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .sidebar-menu {
+    display: none;
+  }
+
+  .app-content,
+  .app-content.menu-closed {
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .user-menu-item.phone-only {
+    display: block;
+  }
+
+  /* ヘッダーは1行に */
+  .app-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .app-header h1 {
+    font-size: 1.05rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .user-info {
+    padding: 6px 10px;
+  }
+
+  .user-role {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .app-main {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding: 12px 0 24px;
+  }
+
+  .tabbar {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .tabbar button {
+    height: 52px;
+    padding: 0;
+    border: none;
+    border-top: 3px solid transparent;
+    background: none;
+    color: #6b7280;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .tabbar button.active {
+    color: #1e40af;
+    font-weight: 700;
+    border-top-color: #2563eb;
+  }
+
+  .dashboard-container,
+  .project-list-container,
+  .project-input-container {
+    padding: 0 12px;
+  }
+
+  /* ダッシュボード：数字は2列 */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stat-card {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .stat-card:hover {
+    transform: none;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .dashboard-content {
+    gap: 12px;
+  }
+
+  .dashboard-section {
+    padding: 12px;
+  }
+
+  .section-header {
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+  }
+
+  .section-header h3 {
+    font-size: 1rem;
+  }
+
+  /* 表を1行ずつのカードにする */
+  .coupon-list-table table.cards,
+  .coupon-list-table table.cards tbody {
+    display: block;
+  }
+
+  .coupon-list-table table.cards thead {
+    display: none;
+  }
+
+  .coupon-list-table table.cards tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .coupon-list-table table.cards tr:last-child {
+    border-bottom: none;
+  }
+
+  .coupon-list-table table.cards td {
+    display: block;
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+
+  .coupon-list-table table.cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #6b7280;
+    font-family: inherit;
+  }
+
+  .coupon-list-table table.cards td.title {
+    grid-row: 1;
+    grid-column: 1;
+    font-size: 0.95rem;
+  }
+
+  .coupon-list-table table.cards td.badge {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .coupon-list-table table.cards td.title::before,
+  .coupon-list-table table.cards td.badge::before {
+    display: none;
+  }
+
+  /* コードは札にせず文字だけ */
+  .coupon-list-table table.cards td.coupon-code {
+    background: none;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+
+  .coupon-list-table table.cards tbody tr:hover {
+    background: none;
+  }
+
+  /* クーポン一覧の絞り込み */
+  .project-list-filters {
+    padding: 12px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .filter-item {
+    width: 100%;
+  }
+
+  .filter-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .date-range-filter {
+    flex-wrap: wrap;
+  }
+
+  .filter-date-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-button {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .project-grid {
+    gap: 10px;
+  }
+
+  .project-card {
+    padding: 14px;
+  }
+
+  /* 入力画面 */
+  .project-input-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .project-input-form {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select,
+  .form-row .form-group input,
+  .form-row .form-group textarea,
+  .form-row .form-group select {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  /* iPhone で入力時に画面が拡大されないよう 16px にする */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

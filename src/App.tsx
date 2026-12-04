@@ -7,6 +7,13 @@ import Menu from './components/Menu';
 import { loadTemplateData } from './data/templateData';
 import './App.css';
 
+// スマホの下のタブ（左のメニューと同じ画面）
+const tabItems = [
+  { id: 'dashboard', label: 'ダッシュボード' },
+  { id: 'coupon-input', label: '発行入力' },
+  { id: 'coupon-list', label: 'クーポン一覧' }
+] as const;
+
 function App() {
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [editingCoupon, setEditingCoupon] = useState<Coupon | undefined>();
@@ -151,6 +158,8 @@ function App() {
                     <button className="user-menu-item" role="menuitem">パスワード変更</button>
                     <button className="user-menu-item" role="menuitem">メールアドレス変更</button>
                     <button className="user-menu-item" role="menuitem">ソーシャルログイン設定</button>
+                    {/* スマホでは左のメニューの「リセット」が無いので、ここに出す */}
+                    <button className="user-menu-item phone-only" role="menuitem" onClick={() => { setIsUserModalOpen(false); handleResetToTemplate(); }}>テンプレートに戻す</button>
                     <div className="user-menu-sep" />
                     <button className="user-menu-item danger" role="menuitem" onClick={() => setIsUserModalOpen(false)}>ログアウト</button>
                   </div>
@@ -181,6 +190,15 @@ function App() {
             />
           ) : null}
         </main>
+
+        {/* スマホでは左のメニューの代わりに、下にタブを出す */}
+        <nav className="tabbar">
+          {tabItems.map(item => (
+            <button key={item.id} className={currentView === item.id ? 'active' : ''} onClick={() => setCurrentView(item.id)}>
+              {item.label}
+            </button>
+          ))}
+        </nav>
       </div>
     </div>
   );
